@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameNight - Roblox Gaming Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .slide-in {
+            animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .bounce-in {
+            animation: bounceIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .nav-icon {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .nav-icon:hover::before {
+            left: 100%;
+        }
+        
+        .nav-icon:hover {
+            transform: scale(1.15) translateY(-2px);
+            color: #667eea;
+        }
+        
+        .nav-icon.active {
+            color: #667eea;
+            transform: scale(1.1);
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+        }
+        
+        .text-gamenight-purple {
+            color: #667eea;
+        }
+        
+        .bg-gamenight-purple {
+            background-color: #667eea;
+        }
+        
+        .hover\:bg-gamenight-purple:hover {
+            background-color: #5a67d8;
+        }
+        
+        .tree-animation {
+            animation: treeGrow 2.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        @keyframes treeGrow {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 3s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(102, 126, 234, 0.8);
+            }
+        }
+
+        .online-indicator {
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(45deg, #00ff00, #32ff32);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        @keyframes pulse {
+            0% { 
+                opacity: 1; 
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.7; 
+                transform: scale(1.1);
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1);
+            }
+        }
+
+        .lb-tab {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lb-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .lb-tab:hover::before {
+            left: 100%;
+        }
+
+        .lb-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .lb-tab:hover:not(.active) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .podium-1st {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border: 3px solid #ffd700;
+            animation: goldShimmer 3s infinite;
+        }
+
+        .podium-2nd {
+            background: linear-gradient(135deg, #c0c0c0 0%, #e5e5e5 100%);
+            border: 3px solid #c0c0c0;
+            animation: silverShimmer 3s infinite;
+        }
+
+        .podium-3rd {
+            background: linear-gradient(135deg, #cd7f32 0%, #daa520 100%);
+            border: 3px solid #cd7f32;
+            animation: bronzeShimmer 3s infinite;
+        }
+
+        @keyframes goldShimmer {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
+        }
+
+        @keyframes silverShimmer {
+            0%, 100% { box-shadow: 0 0 15px rgba(192, 192, 192, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(192, 192, 192, 0.8); }
+        }
+
+        @keyframes bronzeShimmer {
+            0%, 100% { box-shadow: 0 0 15px rgba(205, 127, 50, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(205, 127, 50, 0.8); }
+        }
+
+        .smooth-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .expandable-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .expand-btn {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .expand-btn.rotated {
+            transform: rotate(180deg);
+        }
+
+        .expand-btn:hover {
+            transform: scale(1.2);
+            color: #667eea;
+        }
+
+        .achievement-locked {
+            opacity: 0.4;
+            filter: grayscale(100%);
+            transition: all 0.4s ease;
+        }
+
+        .achievement-locked:hover {
+            opacity: 0.6;
+            filter: grayscale(50%);
+            transform: scale(1.05);
+        }
+
+        .achievement-unlocked {
+            animation: achievementUnlock 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes achievementUnlock {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .robux-icon {
+            color: #00b06f;
+        }
+
+        .owner-badge {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffd93d 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-left: 8px;
+            animation: ownerGlow 2s infinite;
+        }
+
+        .member-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        @keyframes ownerGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 107, 107, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.8); }
+        }
+
+        .slide-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide-content.expanded {
+            max-height: 600px;
+        }
+
+        .custom-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #667eea #f1f5f9;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+
+        .toggle-btn {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .toggle-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .toggle-slider {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #8b5a00;
+        }
+
+        .btn-silver {
+            background: linear-gradient(135deg, #c0c0c0 0%, #e5e5e5 100%);
+            color: #4a4a4a;
+        }
+
+        .btn-bronze {
+            background: linear-gradient(135deg, #cd7f32 0%, #daa520 100%);
+            color: #5d3a16;
+        }
+
+        .prize-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prize-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+
+        .prize-card:hover::before {
+            animation: shine 1.5s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+        }
+
+        .prize-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .logout-btn {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logout-btn:hover {
+            transform: scale(1.05);
+            color: #dc2626;
+        }
+
+        .online-count {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: countPulse 4s infinite;
+        }
+
+        @keyframes countPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .activity-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .activity-item:hover {
+            transform: translateX(5px);
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .leaderboard-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .leaderboard-item:hover {
+            transform: translateX(8px);
+        }
+
+        .floating-animation {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+            animation: glowPulse 2s infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(102, 126, 234, 0.6); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen custom-scrollbar">
+    <!-- Login/Signup Screen -->
+    <div id="authScreen" class="min-h-screen gradient-bg flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 bounce-in">
+            <!-- Logo/Brand -->
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-4 tree-animation text-gamenight-purple floating-animation">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">GameNight</h1>
+                <p class="text-gray-600">Roblox Gaming Hub</p>
+                <div class="flex items-center justify-center mt-2">
+                    <span class="online-indicator mr-2"></span>
+                    <span class="text-sm text-green-600 font-medium">Live & Synced</span>
+                </div>
+            </div>
+            
+            <!-- Toggle Buttons -->
+            <div class="flex bg-gray-100 rounded-xl p-1 mb-6">
+                <button id="loginTab" class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all duration-300 bg-white text-gamenight-purple shadow-md">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                </button>
+                <button id="signupTab" class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all duration-300 text-gray-600 hover:text-gray-800">
+                    <i class="fas fa-user-plus mr-2"></i>Sign Up
+                </button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-5">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fas fa-user text-gray-400"></i>
+                    </div>
+                    <input type="text" id="loginUsername" placeholder="Username" 
+                           class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-gamenight-purple focus:border-gamenight-purple transition-all duration-300 text-gray-800 font-medium">
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fas fa-lock text-gray-400"></i>
+                    </div>
+                    <input type="password" id="loginPassword" placeholder="Password" 
+                           class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-gamenight-purple focus:border-gamenight-purple transition-all duration-300 text-gray-800 font-medium">
+                </div>
+                <button type="submit" class="w-full btn-primary">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login to GameNight
+                </button>
+            </form>
+            
+            <!-- Signup Form -->
+            <form id="signupForm" class="space-y-5 hidden">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fas fa-user text-gray-400"></i>
+                    </div>
+                    <input type="text" id="signupUsername" placeholder="Choose Username" 
+                           class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-gamenight-purple focus:border-gamenight-purple transition-all duration-300 text-gray-800 font-medium">
+                    <div id="usernameStatus" class="mt-2 text-sm hidden">
+                        <div id="usernameAvailable" class="text-green-600 hidden">
+                            <i class="fas fa-check-circle mr-1"></i>Username is available
+                        </div>
+                        <div id="usernameTaken" class="text-red-500 hidden">
+                            <i class="fas fa-times-circle mr-1"></i>Username is already taken
+                        </div>
+                        <div id="usernameChecking" class="text-blue-500 hidden">
+                            <i class="fas fa-spinner fa-spin mr-1"></i>Checking availability...
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fas fa-envelope text-gray-400"></i>
+                    </div>
+                    <input type="email" id="signupEmail" placeholder="Email Address (Optional)" 
+                           class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-gamenight-purple focus:border-gamenight-purple transition-all duration-300 text-gray-800 font-medium">
+                    <div class="mt-1 text-xs text-gray-500">
+                        <i class="fas fa-info-circle mr-1"></i>Optional - for account recovery only
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fas fa-lock text-gray-400"></i>
+                    </div>
+                    <input type="password" id="signupPassword" placeholder="Create Password" 
+                           class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-gamenight-purple focus:border-gamenight-purple transition-all duration-300 text-gray-800 font-medium">
+                    <div id="passwordStrength" class="mt-2 text-sm hidden">
+                        <div class="flex items-center space-x-2">
+                            <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                <div id="strengthBar" class="h-2 rounded-full transition-all duration-300"></div>
+                            </div>
+                            <span id="strengthText" class="text-xs font-medium"></span>
+                        </div>
+                        <div id="passwordRequirements" class="mt-2 space-y-1 text-xs">
+                            <div id="req-length" class="text-gray-400">
+                                <i class="fas fa-circle mr-1"></i>At least 6 characters
+                            </div>
+                            <div id="req-letter" class="text-gray-400">
+                                <i class="fas fa-circle mr-1"></i>Contains a letter
+                            </div>
+                            <div id="req-number" class="text-gray-400">
+                                <i class="fas fa-circle mr-1"></i>Contains a number
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" id="signupSubmit" class="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                    <i class="fas fa-user-plus mr-2"></i>Join GameNight
+                </button>
+            </form>
+            
+            <div class="text-center mt-6">
+                <p class="text-sm text-gray-500">
+                    <i class="fas fa-shield-alt mr-1"></i>Secure Roblox gaming platform
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main App Screen -->
+    <div id="appScreen" class="hidden min-h-screen bg-gray-50">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-gamepad text-2xl text-gamenight-purple floating-animation"></i>
+                        <h1 class="text-xl font-bold text-gray-800">GameNight</h1>
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span id="welcomeUser" class="text-gray-600 font-medium"></span>
+                        <span id="onlineCount" class="text-sm text-green-600 bg-green-50 px-3 py-1 rounded-full online-count">0 online</span>
+                        <button id="logoutBtn" class="text-red-500 hover:text-red-700 logout-btn px-3 py-1 rounded-lg">
+                            <i class="fas fa-sign-out-alt mr-1"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 custom-scrollbar">
+            <!-- Home Tab -->
+            <div id="homeTab" class="tab-content">
+                <div class="text-center mb-8 fade-in">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Welcome to GameNight! <i class="fas fa-rocket text-gamenight-purple floating-animation"></i></h2>
+                    <p class="text-gray-600 text-lg">Join Roblox games, earn points, and compete for amazing prizes!</p>
+                </div>
+                
+                <!-- Expandable Info Cards -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- How to Earn Points -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden expandable-card fade-in glow-effect">
+                        <div class="p-6 cursor-pointer" onclick="toggleExpand('earnPoints')">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-star text-2xl text-yellow-500 floating-animation"></i>
+                                    <h3 class="text-lg font-semibold text-gray-800">How to Earn Points</h3>
+                                </div>
+                                <i class="fas fa-plus expand-btn text-gamenight-purple" id="earnPointsBtn"></i>
+                            </div>
+                        </div>
+                        <div class="slide-content" id="earnPointsContent">
+                            <div class="px-6 pb-6 border-t border-gray-100">
+                                <div class="space-y-4 mt-4">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-gamepad text-gamenight-purple"></i>
+                                        <span class="text-gray-700">Join our official Roblox game</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-trophy text-yellow-500"></i>
+                                        <span class="text-gray-700">Win matches and competitions</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-crown text-purple-500"></i>
+                                        <span class="text-gray-700">Owner (@sam) will add points manually</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-users text-green-500"></i>
+                                        <span class="text-gray-700">Participate in community events</span>
+                                    </div>
+                                    <div class="bg-blue-50 p-3 rounded-lg mt-4">
+                                        <p class="text-sm text-blue-800">
+                                            <i class="fas fa-info-circle mr-2"></i>
+                                            Points help you climb the leaderboard and win prizes!
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Rules -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden expandable-card fade-in">
+                        <div class="p-6 cursor-pointer" onclick="toggleExpand('gameRules')">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-book text-2xl text-blue-500"></i>
+                                    <h3 class="text-lg font-semibold text-gray-800">Game Rules & Info</h3>
+                                </div>
+                                <i class="fas fa-plus expand-btn text-gamenight-purple" id="gameRulesBtn"></i>
+                            </div>
+                        </div>
+                        <div class="slide-content" id="gameRulesContent">
+                            <div class="px-6 pb-6 border-t border-gray-100">
+                                <div class="space-y-4 mt-4">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-handshake text-green-500"></i>
+                                        <span class="text-gray-700">Be respectful to all players</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-ban text-red-500"></i>
+                                        <span class="text-gray-700">No cheating or exploiting</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-clock text-orange-500"></i>
+                                        <span class="text-gray-700">Games run 9-10 PM EST</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-users text-purple-500"></i>
+                                        <span class="text-gray-700">Team up for bonus points</span>
+                                    </div>
+                                    <div class="bg-green-50 p-3 rounded-lg mt-4">
+                                        <p class="text-sm text-green-800">
+                                            <i class="fas fa-link mr-2"></i>
+                                            Roblox Game Link: <a href="#" class="underline">GameNight Official</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Competition Prizes -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden expandable-card fade-in">
+                        <div class="p-6 cursor-pointer" onclick="toggleExpand('prizes')">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-gift text-2xl text-purple-500 floating-animation"></i>
+                                    <h3 class="text-lg font-semibold text-gray-800">Competition Prizes</h3>
+                                </div>
+                                <i class="fas fa-plus expand-btn text-gamenight-purple" id="prizesBtn"></i>
+                            </div>
+                        </div>
+                        <div class="slide-content" id="prizesContent">
+                            <div class="px-6 pb-6 border-t border-gray-100">
+                                <div class="space-y-4 mt-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-crown text-yellow-500"></i>
+                                            <span class="text-gray-700">1st Place</span>
+                                        </div>
+                                        <span class="robux-icon font-bold">50 Robux</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-medal text-gray-500"></i>
+                                            <span class="text-gray-700">2nd Place</span>
+                                        </div>
+                                        <span class="text-purple-600 font-bold">Discord Role + Benefits</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-award text-orange-600"></i>
+                                            <span class="text-gray-700">3rd Place</span>
+                                        </div>
+                                        <span class="robux-icon font-bold">50 Robux</span>
+                                    </div>
+                                    <div class="bg-purple-50 p-3 rounded-lg mt-4">
+                                        <p class="text-sm text-purple-800">
+                                            <i class="fas fa-trophy mr-2"></i>
+                                            Compete in GameNight tournaments to win these amazing prizes!
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements Guide -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden expandable-card fade-in">
+                        <div class="p-6 cursor-pointer" onclick="toggleExpand('achievements')">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-medal text-2xl text-purple-500"></i>
+                                    <h3 class="text-lg font-semibold text-gray-800">Achievement Guide</h3>
+                                </div>
+                                <i class="fas fa-plus expand-btn text-gamenight-purple" id="achievementsBtn"></i>
+                            </div>
+                        </div>
+                        <div class="slide-content" id="achievementsContent">
+                            <div class="px-6 pb-6 border-t border-gray-100">
+                                <div class="space-y-3 mt-4">
+                                    <div class="text-sm text-gray-700">
+                                        <i class="fas fa-star text-yellow-500 mr-2"></i>
+                                        Complete challenges to unlock achievements
+                                    </div>
+                                    <div class="text-sm text-gray-700">
+                                        <i class="fas fa-trophy text-yellow-500 mr-2"></i>
+                                        Each achievement gives bonus points
+                                    </div>
+                                    <div class="text-sm text-gray-700">
+                                        <i class="fas fa-crown text-purple-500 mr-2"></i>
+                                        Rare achievements unlock special perks
+                                    </div>
+                                    <div class="text-sm text-gray-700">
+                                        <i class="fas fa-fire text-orange-500 mr-2"></i>
+                                        Check your profile to see progress
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Quick Stats -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover fade-in">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-800">Your Rank</h3>
+                            <i class="fas fa-trophy text-2xl text-yellow-500 floating-animation"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-gamenight-purple mb-2" id="userRank">#--</div>
+                        <p class="text-gray-600" id="totalUsers">Out of -- players</p>
+                    </div>
+                    
+                    <!-- Game Points -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover fade-in">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-800">Game Points</h3>
+                            <i class="fas fa-star text-2xl text-yellow-400"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-blue-600 mb-2" id="userPoints">--</div>
+                        <p class="text-gray-600">Keep climbing!</p>
+                    </div>
+                    
+                    <!-- Achievements Unlocked -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover fade-in">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-800">Achievements</h3>
+                            <i class="fas fa-medal text-2xl text-purple-500"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-purple-600 mb-2" id="userAchievements">--</div>
+                        <p class="text-gray-600" id="totalAchievements">Out of -- total</p>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="mt-8 bg-white rounded-2xl p-6 shadow-lg fade-in">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Recent Activity</h3>
+                    <div id="activityFeed" class="space-y-4 max-h-96 overflow-y-auto custom-scrollbar">
+                        <!-- Activity items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Leaderboard Tab -->
+            <div id="leaderboardTab" class="tab-content hidden">
+                <div class="text-center mb-8 fade-in">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4"><i class="fas fa-trophy text-yellow-500 mr-3 floating-animation"></i>Leaderboards</h2>
+                    <p class="text-gray-600 text-lg">See how you stack up against other players</p>
+                </div>
+                
+                <!-- Leaderboard Tabs -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden fade-in">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex space-x-2 overflow-x-auto custom-scrollbar">
+                                <button class="lb-tab px-6 py-3 rounded-xl font-semibold whitespace-nowrap active" data-type="all">
+                                    <i class="fas fa-users mr-2"></i>All Players
+                                </button>
+                                <button class="lb-tab px-6 py-3 rounded-xl font-semibold whitespace-nowrap" data-type="points">
+                                    <i class="fas fa-star mr-2"></i>Top Points
+                                </button>
+                                <button class="lb-tab px-6 py-3 rounded-xl font-semibold whitespace-nowrap" data-type="activity">
+                                    <i class="fas fa-fire mr-2"></i>Most Active
+                                </button>
+                            </div>
+                            <button id="nameToggleBtn" class="btn-primary px-4 py-2 text-sm">
+                                <i class="fas fa-eye mr-2"></i><span id="nameToggleText">Show Initials</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="leaderboardContent" class="min-h-[400px] max-h-[600px] overflow-y-auto custom-scrollbar">
+                        <!-- Leaderboard content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Prizes Tab -->
+            <div id="prizesTab" class="tab-content hidden">
+                <div class="text-center mb-8 fade-in">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4"><i class="fas fa-gift text-purple-500 mr-3 floating-animation"></i>Competition Prizes</h2>
+                    <p class="text-gray-600 text-lg">Win tournaments to claim these amazing rewards</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-8">
+                    <!-- First Place -->
+                    <div class="prize-card bg-white rounded-2xl p-8 shadow-lg text-center glow-effect">
+                        <div class="podium-1st w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <i class="fas fa-crown text-4xl text-yellow-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">1st Place</h3>
+                        <div class="text-3xl font-bold robux-icon mb-4">50 Robux</div>
+                        <p class="text-gray-600 mb-6">The ultimate champion reward!</p>
+                        <button class="btn-primary btn-gold w-full">
+                            <i class="fas fa-trophy mr-2"></i>Compete Now
+                        </button>
+                    </div>
+
+                    <!-- Second Place -->
+                    <div class="prize-card bg-white rounded-2xl p-8 shadow-lg text-center">
+                        <div class="podium-2nd w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <i class="fas fa-medal text-4xl text-gray-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">2nd Place</h3>
+                        <div class="text-lg font-bold text-purple-600 mb-4">Discord Role + Benefits</div>
+                        <p class="text-gray-600 mb-6">Special perks and recognition!</p>
+                        <button class="btn-primary btn-silver w-full">
+                            <i class="fas fa-discord mr-2"></i>Join Discord
+                        </button>
+                    </div>
+
+                    <!-- Third Place -->
+                    <div class="prize-card bg-white rounded-2xl p-8 shadow-lg text-center">
+                        <div class="podium-3rd w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <i class="fas fa-award text-4xl text-orange-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">3rd Place</h3>
+                        <div class="text-3xl font-bold robux-icon mb-4">50 Robux</div>
+                        <p class="text-gray-600 mb-6">Great job making it to the podium!</p>
+                        <button class="btn-primary btn-bronze w-full">
+                            <i class="fas fa-star mr-2"></i>Keep Playing
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tournament Schedule -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg fade-in">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-calendar-alt text-blue-500 mr-2"></i>Upcoming Game Night
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border-2 border-purple-200">
+                            <div class="text-center">
+                                <h4 class="font-bold text-gray-800 text-lg mb-2">🎮 Next Game Night 🎮</h4>
+                                <p class="text-lg font-semibold text-purple-700 mb-3">Next Saturday at 9:00 PM</p>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
+                                    <div class="bg-white p-2 rounded-lg">
+                                        <div class="font-medium text-gray-800">EST</div>
+                                        <div class="text-purple-600">9:00 PM</div>
+                                    </div>
+                                    <div class="bg-white p-2 rounded-lg">
+                                        <div class="font-medium text-gray-800">PST</div>
+                                        <div class="text-purple-600">6:00 PM</div>
+                                    </div>
+                                    <div class="bg-white p-2 rounded-lg">
+                                        <div class="font-medium text-gray-800">GMT</div>
+                                        <div class="text-purple-600">2:00 AM</div>
+                                    </div>
+                                    <div class="bg-white p-2 rounded-lg">
+                                        <div class="font-medium text-gray-800">CET</div>
+                                        <div class="text-purple-600">3:00 AM</div>
+                                    </div>
+                                </div>
+                                <span class="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium mt-3">This Weekend</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl">
+                            <div>
+                                <h4 class="font-bold text-gray-800">Monthly Tournament</h4>
+                                <p class="text-sm text-gray-600">First Saturday of every month</p>
+                            </div>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Next Month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Games Coming Soon -->
+                <div class="mt-8 bg-white rounded-2xl p-6 shadow-lg fade-in">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-rocket text-orange-500 mr-2"></i>Games Coming Soon!
+                    </h3>
+                    <div id="upcomingGames" class="space-y-4">
+                        <div class="text-center py-8 text-gray-500">
+                            <i class="fas fa-clock text-4xl mb-4"></i>
+                            <p class="text-lg font-medium">No games scheduled yet</p>
+                            <p class="text-sm">Check back soon for exciting new games!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Tab -->
+            <div id="profileTab" class="tab-content hidden">
+                <div class="text-center mb-8 fade-in">
+                    <div class="w-24 h-24 bg-gradient-to-r from-gamenight-purple to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-3xl glow-effect">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2" id="profileUsername">Username</h2>
+                    <span class="member-badge">MEMBER</span>
+                    <p class="text-gray-600 mt-2">GameNight Player since <span id="joinDate">2024</span></p>
+                </div>
+                
+                <!-- Profile Leaderboard Position -->
+                <div class="mb-8 bg-white rounded-2xl shadow-lg overflow-hidden fade-in">
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-medal text-yellow-500 mr-2"></i>Your Rankings
+                        </h3>
+                    </div>
+                    <div id="profileRankings" class="p-6">
+                        <!-- Profile rankings will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Stats -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg fade-in">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Your Stats</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Total Points</span>
+                                <span class="font-bold text-gamenight-purple" id="profilePoints">--</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Current Rank</span>
+                                <span class="font-bold text-gamenight-purple" id="profileRank">#--</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Games Won</span>
+                                <span class="font-bold text-green-600" id="gamesWon">--</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Days Active</span>
+                                <span class="font-bold text-orange-600" id="daysActive">--</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Tournaments Won</span>
+                                <span class="font-bold text-purple-600" id="tournamentsWon">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Achievements -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg fade-in">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Achievements</h3>
+                        <div id="achievementGrid" class="grid grid-cols-4 gap-3 max-h-80 overflow-y-auto custom-scrollbar">
+                            <!-- Achievements will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Settings -->
+                <div class="mt-6 bg-white rounded-2xl p-6 shadow-lg fade-in">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Settings</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Notifications</span>
+                            <button id="notificationToggle" class="toggle-btn w-12 h-6 bg-gamenight-purple rounded-full relative">
+                                <div class="toggle-slider w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5"></div>
+                            </button>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Dark Mode</span>
+                            <button id="darkModeToggle" class="toggle-btn w-12 h-6 bg-gray-300 rounded-full relative">
+                                <div class="toggle-slider w-5 h-5 bg-white rounded-full absolute left-0.5 top-0.5"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Panel Tab (Only visible to @sam) -->
+            <div id="adminTab" class="tab-content hidden">
+                <div class="text-center mb-8 fade-in">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-shield-alt text-red-500 mr-3 floating-animation"></i>Admin Control Panel
+                        <span class="owner-badge">OWNER</span>
+                    </h2>
+                    <p class="text-gray-600 text-lg">Full administrative control over GameNight</p>
+                </div>
+
+                <!-- Admin Quick Actions -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- User Management -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg fade-in glow-effect">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-users text-blue-500 mr-2"></i>User Management
+                        </h3>
+                        <div class="space-y-3">
+                            <button id="viewAllUsersBtn" class="btn-primary w-full bg-blue-600 hover:bg-blue-700 text-sm">
+                                <i class="fas fa-list mr-2"></i>View All Users
+                            </button>
+                            <button id="sendGlobalMessageBtn" class="btn-primary w-full bg-purple-600 hover:bg-purple-700 text-sm">
+                                <i class="fas fa-bullhorn mr-2"></i>Global Message
+                            </button>
+                            <button id="viewActivityLogBtn" class="btn-primary w-full bg-green-600 hover:bg-green-700 text-sm">
+                                <i class="fas fa-history mr-2"></i>Activity Log
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Moderation Tools -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg fade-in">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-gavel text-red-500 mr-2"></i>Moderation
+                        </h3>
+                        <div class="space-y-3">
+                            <button id="warnUserBtn" class="btn-primary w-full bg-yellow-600 hover:bg-yellow-700 text-sm">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>Warn User
+                            </button>
+                            <button id="banUserBtn" class="btn-primary w-full bg-red-600 hover:bg-red-700 text-sm">
+                                <i class="fas fa-ban mr-2"></i>Ban User
+                            </button>
+                            <button id="ipBanBtn" class="btn-primary w-full bg-red-800 hover:bg-red-900 text-sm">
+                                <i class="fas fa-shield-alt mr-2"></i>IP Ban
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Game Management -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg fade-in">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-gamepad text-green-500 mr-2"></i>Game Control
+                        </h3>
+                        <div class="space-y-3">
+                            <button id="createGameBtn" class="btn-primary w-full bg-green-600 hover:bg-green-700 text-sm">
+                                <i class="fas fa-plus mr-2"></i>Create Game
+                            </button>
+                            <button id="manageGamesBtn" class="btn-primary w-full bg-indigo-600 hover:bg-indigo-700 text-sm">
+                                <i class="fas fa-cogs mr-2"></i>Manage Games
+                            </button>
+                            <button id="addPointsBtn" class="btn-primary w-full bg-orange-600 hover:bg-orange-700 text-sm">
+                                <i class="fas fa-star mr-2"></i>Award Points
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live User Monitor -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg fade-in mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-eye text-purple-500 mr-2"></i>Live User Monitor
+                    </h3>
+                    <div id="liveUserMonitor" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 max-h-64 overflow-y-auto custom-scrollbar">
+                        <!-- Live users will be displayed here -->
+                    </div>
+                </div>
+
+                <!-- Admin Activity Feed -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg fade-in">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-clipboard-list text-blue-500 mr-2"></i>Admin Activity Feed
+                    </h3>
+                    <div id="adminActivityFeed" class="space-y-3 max-h-80 overflow-y-auto custom-scrollbar">
+                        <!-- Admin activities will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Bottom Navigation -->
+        <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2 shadow-lg">
+            <div class="max-w-7xl mx-auto">
+                <div id="regularNav" class="flex justify-around items-center">
+                    <button class="nav-icon flex flex-col items-center space-y-1 p-2 active" data-tab="home">
+                        <i class="fas fa-home text-xl"></i>
+                        <span class="text-xs font-medium">Home</span>
+                    </button>
+                    <button class="nav-icon flex flex-col items-center space-y-1 p-2" data-tab="leaderboard">
+                        <i class="fas fa-trophy text-xl"></i>
+                        <span class="text-xs font-medium">Leaderboard</span>
+                    </button>
+                    <button class="nav-icon flex flex-col items-center space-y-1 p-2" data-tab="prizes">
+                        <i class="fas fa-gift text-xl"></i>
+                        <span class="text-xs font-medium">Prizes</span>
+                    </button>
+                    <button class="nav-icon flex flex-col items-center space-y-1 p-2" data-tab="profile">
+                        <i class="fas fa-user text-xl"></i>
+                        <span class="text-xs font-medium">Profile</span>
+                    </button>
+                </div>
+                <div id="ownerNav" class="flex justify-around items-center hidden">
+                    <button class="nav-icon flex flex-col items-center space-y-1 p-1 active" data-tab="home">
+                        <i class="fas fa-home text-lg"></i>
+                        <span class="text-xs font-medium">Home</span>
+                    </button>
+                    <button class="nav-icon flex flex-col items-center space-y-1 p-1" data-tab="leaderboard">
+                        <i class="fas fa-trophy text-lg"></i>
+                        <span class="text-xs font-medium">Board</span>
+                    </button>
+                    <button class="nav-icon flex flex-col items-center space-y-1 p-1" data-tab="prizes">
+                        <i class="fas fa-gift text-lg"></i>
+                        <span class="text-xs font-medium">Prizes</span>
+                    </button>
+                    <button class="nav-icon flex flex-col items-center space-y-1 p-1" data-tab="admin">
+                        <i class="fas fa-shield-alt text-lg"></i>
+                        <span class="text-xs font-medium">Admin</span>
+                    </button>
+                    <button class="nav-icon flex flex-col items-center space-y-1 p-1" data-tab="profile">
+                        <i class="fas fa-user text-lg"></i>
+                        <span class="text-xs font-medium">Profile</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        // App state - using localStorage as database
+        let currentUser = null;
+        let currentUserData = null;
+        let allUsers = [];
+        let activities = [];
+        let games = [];
+        let currentLeaderboardType = 'all';
+        let showFullNames = true;
+        
+        // Achievement definitions
+        const achievements = [
+            { id: 'member', name: 'Member', icon: 'fas fa-user', description: 'Welcome to GameNight!', unlocked: true, points: 0 },
+            { id: 'hour_member', name: '1 Hour Member', icon: 'fas fa-clock', description: 'Been a member for 1 hour', unlocked: false, points: 50 },
+            { id: 'week_member', name: '1 Week Member', icon: 'fas fa-calendar-week', description: 'Been a member for 1 week', unlocked: false, points: 200 },
+            { id: 'gamer', name: 'Gamer', icon: 'fas fa-gamepad', description: 'Joined your first game', unlocked: false, points: 100 },
+            { id: 'first_win', name: 'First Victory', icon: 'fas fa-trophy', description: 'Won your first game', unlocked: false, points: 150 },
+            { id: 'point_collector', name: 'Point Collector', icon: 'fas fa-star', description: 'Earned 1,000 points', unlocked: false, points: 100 },
+            { id: 'tournament_winner', name: 'Tournament Winner', icon: 'fas fa-crown', description: 'Won a tournament', unlocked: false, points: 500 },
+            { id: 'streak_master', name: 'Streak Master', icon: 'fas fa-fire', description: 'Active for 7 days straight', unlocked: false, points: 300 },
+            { id: 'social_butterfly', name: 'Social Butterfly', icon: 'fas fa-users', description: 'Played with 10 different players', unlocked: false, points: 250 },
+            { id: 'night_owl', name: 'Night Owl', icon: 'fas fa-moon', description: 'Played a game after midnight', unlocked: false, points: 100 },
+            { id: 'early_bird', name: 'Early Bird', icon: 'fas fa-sun', description: 'Played a game before 6 AM', unlocked: false, points: 100 },
+            { id: 'weekend_warrior', name: 'Weekend Warrior', icon: 'fas fa-calendar-alt', description: 'Played games on both weekend days', unlocked: false, points: 150 },
+            { id: 'champion', name: 'Champion', icon: 'fas fa-crown', description: 'Won 10 games', unlocked: false, points: 500 },
+            { id: 'legend', name: 'Legend', icon: 'fas fa-dragon', description: 'Won 50 games', unlocked: false, points: 1000 },
+            { id: 'point_millionaire', name: 'Point Millionaire', icon: 'fas fa-gem', description: 'Earned 10,000 points total', unlocked: false, points: 500 },
+            { id: 'podium_finisher', name: 'Podium Finisher', icon: 'fas fa-medal', description: 'Finished in top 3', unlocked: false, points: 300 },
+            { id: 'team_player', name: 'Team Player', icon: 'fas fa-handshake', description: 'Won 5 team games', unlocked: false, points: 300 },
+            { id: 'solo_master', name: 'Solo Master', icon: 'fas fa-user-ninja', description: 'Won 5 solo games', unlocked: false, points: 300 },
+            { id: 'speed_demon', name: 'Speed Demon', icon: 'fas fa-bolt', description: 'Won a game in under 5 minutes', unlocked: false, points: 200 },
+            { id: 'marathon_runner', name: 'Marathon Runner', icon: 'fas fa-running', description: 'Played for 3+ hours straight', unlocked: false, points: 250 },
+            { id: 'comeback_king', name: 'Comeback King', icon: 'fas fa-undo', description: 'Won after being in last place', unlocked: false, points: 400 },
+            { id: 'perfectionist', name: 'Perfectionist', icon: 'fas fa-bullseye', description: 'Won with a perfect score', unlocked: false, points: 350 },
+            { id: 'mentor', name: 'Mentor', icon: 'fas fa-graduation-cap', description: 'Helped 5 new players', unlocked: false, points: 300 },
+            { id: 'loyal_player', name: 'Loyal Player', icon: 'fas fa-heart', description: 'Played for 30 days', unlocked: false, points: 750 },
+            { id: 'ultimate_gamer', name: 'Ultimate Gamer', icon: 'fas fa-infinity', description: 'Unlocked all other achievements', unlocked: false, points: 2000 }
+        ];
+        
+        // DOM elements
+        const authScreen = document.getElementById('authScreen');
+        const appScreen = document.getElementById('appScreen');
+        const loginTab = document.getElementById('loginTab');
+        const signupTab = document.getElementById('signupTab');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const welcomeUser = document.getElementById('welcomeUser');
+        const navIcons = document.querySelectorAll('.nav-icon');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        // Initialize app
+        function initApp() {
+            // Load data from localStorage
+            loadAllUsers();
+            loadActivities();
+            loadGames();
+            
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('gameNightCurrentUser');
+            if (savedUser) {
+                currentUser = savedUser;
+                loadUserData();
+                showApp();
+            }
+
+            // Update online count
+            updateOnlineCount();
+            
+            // Set up periodic updates
+            setInterval(updateOnlineCount, 30000); // Update every 30 seconds
+            setInterval(checkGameTimes, 60000); // Check game times every minute
+        }
+
+        // Data management functions
+        function loadAllUsers() {
+            const users = localStorage.getItem('gameNightUsers');
+            allUsers = users ? JSON.parse(users) : [];
+        }
+
+        function saveAllUsers() {
+            localStorage.setItem('gameNightUsers', JSON.stringify(allUsers));
+        }
+
+        function loadActivities() {
+            const acts = localStorage.getItem('gameNightActivities');
+            activities = acts ? JSON.parse(acts) : [];
+        }
+
+        function saveActivities() {
+            localStorage.setItem('gameNightActivities', JSON.stringify(activities));
+        }
+
+        function loadGames() {
+            const gameData = localStorage.getItem('gameNightGames');
+            games = gameData ? JSON.parse(gameData) : [];
+        }
+
+        function saveGames() {
+            localStorage.setItem('gameNightGames', JSON.stringify(games));
+        }
+
+        function loadUserData() {
+            const user = allUsers.find(u => u.username === currentUser);
+            if (user) {
+                currentUserData = user;
+                updateUserInterface();
+                checkAchievements();
+            }
+        }
+
+        // Expandable cards functionality
+        function toggleExpand(cardId) {
+            const content = document.getElementById(cardId + 'Content');
+            const btn = document.getElementById(cardId + 'Btn');
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                btn.classList.remove('rotated');
+                btn.classList.remove('fa-minus');
+                btn.classList.add('fa-plus');
+            } else {
+                content.classList.add('expanded');
+                btn.classList.add('rotated');
+                btn.classList.remove('fa-plus');
+                btn.classList.add('fa-minus');
+            }
+        }
+
+        // Achievement system
+        function checkAchievements() {
+            if (!currentUserData) return;
+
+            const now = new Date();
+            const joinDate = new Date(currentUserData.created_at);
+            const hoursSinceJoin = (now - joinDate) / (1000 * 60 * 60);
+            const daysSinceJoin = (now - joinDate) / (1000 * 60 * 60 * 24);
+
+            let newAchievements = [];
+
+            // Check each achievement
+            achievements.forEach(achievement => {
+                if (currentUserData.achievements && currentUserData.achievements.includes(achievement.id)) {
+                    return; // Already unlocked
+                }
+
+                let shouldUnlock = false;
+
+                switch(achievement.id) {
+                    case 'member':
+                        shouldUnlock = true;
+                        break;
+                    case 'hour_member':
+                        shouldUnlock = hoursSinceJoin >= 1;
+                        break;
+                    case 'week_member':
+                        shouldUnlock = daysSinceJoin >= 7;
+                        break;
+                    case 'gamer':
+                        shouldUnlock = (currentUserData.games_played || 0) >= 1;
+                        break;
+                    case 'first_win':
+                        shouldUnlock = (currentUserData.games_won || 0) >= 1;
+                        break;
+                    case 'point_collector':
+                        shouldUnlock = currentUserData.points >= 1000;
+                        break;
+                    case 'tournament_winner':
+                        shouldUnlock = (currentUserData.tournaments_won || 0) >= 1;
+                        break;
+                    case 'champion':
+                        shouldUnlock = (currentUserData.games_won || 0) >= 10;
+                        break;
+                    case 'legend':
+                        shouldUnlock = (currentUserData.games_won || 0) >= 50;
+                        break;
+                    case 'point_millionaire':
+                        shouldUnlock = currentUserData.points >= 10000;
+                        break;
+                    case 'loyal_player':
+                        shouldUnlock = daysSinceJoin >= 30;
+                        break;
+                }
+
+                if (shouldUnlock) {
+                    unlockAchievement(achievement.id);
+                    newAchievements.push(achievement);
+                }
+            });
+
+            // Show notifications for new achievements
+            newAchievements.forEach(achievement => {
+                showAchievementNotification(achievement);
+            });
+        }
+
+        function unlockAchievement(achievementId) {
+            if (!currentUserData.achievements) {
+                currentUserData.achievements = [];
+            }
+            
+            if (!currentUserData.achievements.includes(achievementId)) {
+                currentUserData.achievements.push(achievementId);
+                
+                const achievement = achievements.find(a => a.id === achievementId);
+                if (achievement && achievement.points > 0) {
+                    currentUserData.points += achievement.points;
+                    addActivity(`${currentUser} unlocked "${achievement.name}" achievement and earned ${achievement.points} points! 🏆`);
+                }
+                
+                // Update user in allUsers array
+                const userIndex = allUsers.findIndex(u => u.username === currentUser);
+                if (userIndex !== -1) {
+                    allUsers[userIndex] = currentUserData;
+                    saveAllUsers();
+                }
+            }
+        }
+
+        function showAchievementNotification(achievement) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-white p-4 rounded-xl shadow-lg z-50 achievement-unlocked';
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="${achievement.icon} text-2xl"></i>
+                    <div>
+                        <div class="font-bold">Achievement Unlocked!</div>
+                        <div class="text-sm">${achievement.name}</div>
+                        ${achievement.points > 0 ? `<div class="text-xs">+${achievement.points} points</div>` : ''}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            let bgClass = 'from-blue-400 to-blue-600';
+            let icon = 'fas fa-info-circle';
+            
+            switch(type) {
+                case 'success':
+                    bgClass = 'from-green-400 to-green-600';
+                    icon = 'fas fa-check-circle';
+                    break;
+                case 'warning':
+                    bgClass = 'from-yellow-400 to-orange-500';
+                    icon = 'fas fa-exclamation-triangle';
+                    break;
+                case 'error':
+                    bgClass = 'from-red-400 to-red-600';
+                    icon = 'fas fa-times-circle';
+                    break;
+            }
+            
+            notification.className = `fixed top-4 right-4 bg-gradient-to-r ${bgClass} text-white p-4 rounded-xl shadow-lg z-50 bounce-in`;
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="${icon} text-xl"></i>
+                    <div class="text-sm font-medium">${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 4 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 4000);
+        }
+
+        // Auth tab switching
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('bg-white', 'text-gamenight-purple', 'shadow-md');
+            loginTab.classList.remove('text-gray-600', 'hover:text-gray-800');
+            signupTab.classList.remove('bg-white', 'text-gamenight-purple', 'shadow-md');
+            signupTab.classList.add('text-gray-600', 'hover:text-gray-800');
+            loginForm.classList.remove('hidden');
+            signupForm.classList.add('hidden');
+        });
+        
+        signupTab.addEventListener('click', () => {
+            signupTab.classList.add('bg-white', 'text-gamenight-purple', 'shadow-md');
+            signupTab.classList.remove('text-gray-600', 'hover:text-gray-800');
+            loginTab.classList.remove('bg-white', 'text-gamenight-purple', 'shadow-md');
+            loginTab.classList.add('text-gray-600', 'hover:text-gray-800');
+            signupForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+        });
+
+        // Username availability checking
+        let usernameCheckTimeout;
+        document.getElementById('signupUsername').addEventListener('input', (e) => {
+            const username = e.target.value.trim();
+            const statusDiv = document.getElementById('usernameStatus');
+            const availableDiv = document.getElementById('usernameAvailable');
+            const takenDiv = document.getElementById('usernameTaken');
+            const checkingDiv = document.getElementById('usernameChecking');
+            
+            clearTimeout(usernameCheckTimeout);
+            
+            availableDiv.classList.add('hidden');
+            takenDiv.classList.add('hidden');
+            checkingDiv.classList.add('hidden');
+            
+            if (username.length < 3) {
+                statusDiv.classList.add('hidden');
+                return;
+            }
+            
+            statusDiv.classList.remove('hidden');
+            checkingDiv.classList.remove('hidden');
+            
+            usernameCheckTimeout = setTimeout(() => {
+                const userExists = allUsers.some(user => user.username.toLowerCase() === username.toLowerCase());
+                
+                checkingDiv.classList.add('hidden');
+                
+                if (userExists) {
+                    takenDiv.classList.remove('hidden');
+                } else {
+                    availableDiv.classList.remove('hidden');
+                }
+            }, 500);
+        });
+
+        // Password strength checking
+        document.getElementById('signupPassword').addEventListener('input', (e) => {
+            const password = e.target.value;
+            const strengthDiv = document.getElementById('passwordStrength');
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            const submitBtn = document.getElementById('signupSubmit');
+            
+            const reqLength = document.getElementById('req-length');
+            const reqLetter = document.getElementById('req-letter');
+            const reqNumber = document.getElementById('req-number');
+            
+            if (password.length === 0) {
+                strengthDiv.classList.add('hidden');
+                submitBtn.disabled = false;
+                return;
+            }
+            
+            strengthDiv.classList.remove('hidden');
+            
+            const hasLength = password.length >= 6;
+            const hasLetter = /[a-zA-Z]/.test(password);
+            const hasNumber = /\d/.test(password);
+            
+            updateRequirement(reqLength, hasLength);
+            updateRequirement(reqLetter, hasLetter);
+            updateRequirement(reqNumber, hasNumber);
+            
+            let strength = 0;
+            if (hasLength) strength += 1;
+            if (hasLetter) strength += 1;
+            if (hasNumber) strength += 1;
+            if (password.length >= 8) strength += 1;
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength += 1;
+            
+            const strengthPercentage = (strength / 5) * 100;
+            strengthBar.style.width = strengthPercentage + '%';
+            
+            if (strength <= 2) {
+                strengthBar.className = 'h-2 rounded-full transition-all duration-300 bg-red-500';
+                strengthText.textContent = 'Weak';
+                strengthText.className = 'text-xs font-medium text-red-500';
+            } else if (strength <= 3) {
+                strengthBar.className = 'h-2 rounded-full transition-all duration-300 bg-yellow-500';
+                strengthText.textContent = 'Fair';
+                strengthText.className = 'text-xs font-medium text-yellow-600';
+            } else if (strength <= 4) {
+                strengthBar.className = 'h-2 rounded-full transition-all duration-300 bg-blue-500';
+                strengthText.textContent = 'Good';
+                strengthText.className = 'text-xs font-medium text-blue-600';
+            } else {
+                strengthBar.className = 'h-2 rounded-full transition-all duration-300 bg-green-500';
+                strengthText.textContent = 'Strong';
+                strengthText.className = 'text-xs font-medium text-green-600';
+            }
+            
+            const meetsMinimum = hasLength && hasLetter && hasNumber;
+            submitBtn.disabled = !meetsMinimum;
+        });
+
+        function updateRequirement(element, met) {
+            if (met) {
+                element.className = 'text-green-600';
+                element.innerHTML = '<i class="fas fa-check-circle mr-1"></i>' + element.textContent.replace(/^.*?\s/, '');
+            } else {
+                element.className = 'text-gray-400';
+                element.innerHTML = '<i class="fas fa-circle mr-1"></i>' + element.textContent.replace(/^.*?\s/, '');
+            }
+        }
+        
+        // Login form
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            
+            if (!username || !password) {
+                showFormError('Please enter both username and password');
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Signing In...';
+            submitBtn.style.transform = 'scale(0.98)';
+            
+            setTimeout(() => {
+                const user = allUsers.find(u => u.username === username && u.password === password);
+
+                if (!user) {
+                    showFormError('Invalid username or password! Please check your credentials or create an account.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i>Login to GameNight';
+                    submitBtn.style.transform = 'scale(1)';
+                    return;
+                }
+
+                currentUser = username;
+                currentUserData = user;
+                localStorage.setItem('gameNightCurrentUser', username);
+                
+                // Update last seen
+                user.last_seen = new Date().toISOString();
+                saveAllUsers();
+
+                showApp();
+                
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i>Login to GameNight';
+                submitBtn.style.transform = 'scale(1)';
+            }, 800);
+        });
+        
+        // Signup form
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('signupUsername').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const submitBtn = document.getElementById('signupSubmit');
+            
+            if (username.length < 3) {
+                showFormError('Username must be at least 3 characters long');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showFormError('Password must be at least 6 characters long');
+                return;
+            }
+            
+            if (!/[a-zA-Z]/.test(password)) {
+                showFormError('Password must contain at least one letter');
+                return;
+            }
+            
+            if (!/\d/.test(password)) {
+                showFormError('Password must contain at least one number');
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating Account...';
+            submitBtn.style.transform = 'scale(0.98)';
+            
+            setTimeout(() => {
+                // Check if username exists
+                const existingUser = allUsers.find(u => u.username.toLowerCase() === username.toLowerCase());
+
+                if (existingUser) {
+                    showFormError('Username already exists! Try a different one.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-user-plus mr-2"></i>Join GameNight';
+                    submitBtn.style.transform = 'scale(1)';
+                    return;
+                }
+
+                // Create new user
+                const newUser = {
+                    username: username,
+                    email: email || null,
+                    password: password,
+                    points: 0,
+                    games_won: 0,
+                    games_played: 0,
+                    tournaments_won: 0,
+                    days_active: 1,
+                    achievements: ['member'],
+                    created_at: new Date().toISOString(),
+                    last_seen: new Date().toISOString()
+                };
+
+                allUsers.push(newUser);
+                saveAllUsers();
+
+                currentUser = username;
+                currentUserData = newUser;
+                localStorage.setItem('gameNightCurrentUser', username);
+
+                // Add welcome activity
+                addActivity(`${username} joined GameNight! 🎮`);
+
+                showApp();
+                
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-user-plus mr-2"></i>Join GameNight';
+                submitBtn.style.transform = 'scale(1)';
+            }, 800);
+        });
+
+        // Show form error function
+        function showFormError(message) {
+            const existingError = document.querySelector('.form-error');
+            if (existingError) {
+                existingError.remove();
+            }
+            
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'form-error bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl mb-4 text-sm';
+            errorDiv.innerHTML = `<i class="fas fa-exclamation-triangle mr-2"></i>${message}`;
+            
+            const activeForm = document.querySelector('#loginForm:not(.hidden), #signupForm:not(.hidden)');
+            activeForm.parentNode.insertBefore(errorDiv, activeForm);
+            
+            setTimeout(() => {
+                if (errorDiv.parentNode) {
+                    errorDiv.remove();
+                }
+            }, 5000);
+        }
+        
+        // Logout with confirmation
+        logoutBtn.addEventListener('click', () => {
+            showLogoutConfirmation();
+        });
+
+        function showLogoutConfirmation() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-sm mx-4 shadow-2xl bounce-in">
+                    <div class="text-center">
+                        <i class="fas fa-sign-out-alt text-4xl text-red-500 mb-4"></i>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Are you sure?</h3>
+                        <p class="text-gray-600 mb-6">Do you want to logout from GameNight?</p>
+                        <div class="flex space-x-3">
+                            <button id="cancelLogout" class="flex-1 px-4 py-2 bg-gray-200 text-gray-800 rounded-xl font-semibold hover:bg-gray-300 transition-all">
+                                <i class="fas fa-times mr-2"></i>Cancel
+                            </button>
+                            <button id="confirmLogout" class="flex-1 px-4 py-2 bg-red-500 text-white rounded-xl font-semibold hover:bg-red-600 transition-all">
+                                <i class="fas fa-check mr-2"></i>Yes, Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            document.getElementById('cancelLogout').addEventListener('click', () => {
+                modal.remove();
+            });
+            
+            document.getElementById('confirmLogout').addEventListener('click', () => {
+                modal.remove();
+                performLogout();
+            });
+            
+            // Close on background click
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+
+        function performLogout() {
+            // Add smooth logout animation
+            logoutBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>Logging out...';
+            logoutBtn.disabled = true;
+            
+            setTimeout(() => {
+                if (currentUser && currentUserData) {
+                    currentUserData.last_seen = new Date().toISOString();
+                    saveAllUsers();
+                }
+
+                currentUser = null;
+                currentUserData = null;
+                localStorage.removeItem('gameNightCurrentUser');
+                authScreen.classList.remove('hidden');
+                appScreen.classList.add('hidden');
+                loginForm.reset();
+                signupForm.reset();
+                
+                // Reset logout button
+                logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt mr-1"></i>Logout';
+                logoutBtn.disabled = false;
+            }, 800);
+        }
+        
+        // Navigation
+        navIcons.forEach(icon => {
+            icon.addEventListener('click', () => {
+                const tabName = icon.dataset.tab;
+                
+                navIcons.forEach(nav => nav.classList.remove('active'));
+                icon.classList.add('active');
+                
+                tabContents.forEach(tab => tab.classList.add('hidden'));
+                document.getElementById(tabName + 'Tab').classList.remove('hidden');
+                
+                if (tabName === 'leaderboard') {
+                    loadLeaderboard();
+                } else if (tabName === 'home') {
+                    loadActivityFeed();
+                } else if (tabName === 'profile') {
+                    loadProfileRankings();
+                    loadAchievements();
+                } else if (tabName === 'admin') {
+                    loadAdminPanel();
+                }
+                
+                document.getElementById(tabName + 'Tab').classList.add('fade-in');
+            });
+        });
+
+        // Leaderboard tab switching
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('lb-tab') || e.target.parentElement.classList.contains('lb-tab')) {
+                const tab = e.target.classList.contains('lb-tab') ? e.target : e.target.parentElement;
+                const type = tab.dataset.type;
+                
+                // Update active tab
+                document.querySelectorAll('.lb-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                currentLeaderboardType = type;
+                loadLeaderboard();
+            }
+        });
+
+        // Name toggle functionality
+        document.addEventListener('click', (e) => {
+            if (e.target.id === 'nameToggleBtn' || e.target.parentElement.id === 'nameToggleBtn') {
+                showFullNames = !showFullNames;
+                const toggleText = document.getElementById('nameToggleText');
+                toggleText.textContent = showFullNames ? 'Show Initials' : 'Show Full Names';
+                loadLeaderboard();
+            }
+        });
+
+        // Update user interface
+        function updateUserInterface() {
+            if (!currentUserData) return;
+
+            // Sort users by points for ranking
+            const sortedUsers = [...allUsers].sort((a, b) => b.points - a.points);
+            const userRank = sortedUsers.findIndex(user => user.username === currentUser) + 1;
+            
+            document.getElementById('userRank').textContent = userRank > 0 ? `#${userRank}` : '#--';
+            document.getElementById('totalUsers').textContent = `Out of ${allUsers.length} players`;
+            document.getElementById('userPoints').textContent = currentUserData.points.toLocaleString();
+            document.getElementById('profilePoints').textContent = currentUserData.points.toLocaleString();
+            document.getElementById('profileRank').textContent = userRank > 0 ? `#${userRank}` : '#--';
+            document.getElementById('gamesWon').textContent = currentUserData.games_won || 0;
+            document.getElementById('tournamentsWon').textContent = currentUserData.tournaments_won || 0;
+            
+            const joinDate = new Date(currentUserData.created_at);
+            const today = new Date();
+            const daysActive = Math.floor((today - joinDate) / (1000 * 60 * 60 * 24)) + 1;
+            document.getElementById('daysActive').textContent = daysActive;
+            document.getElementById('joinDate').textContent = joinDate.getFullYear();
+
+            // Update achievement count
+            const unlockedCount = currentUserData.achievements ? currentUserData.achievements.length : 1;
+            document.getElementById('userAchievements').textContent = unlockedCount;
+            document.getElementById('totalAchievements').textContent = `Out of ${achievements.length} total`;
+        }
+
+        // Load achievements in profile
+        function loadAchievements() {
+            const grid = document.getElementById('achievementGrid');
+            grid.innerHTML = '';
+
+            achievements.forEach(achievement => {
+                const isUnlocked = currentUserData.achievements && currentUserData.achievements.includes(achievement.id);
+                
+                const item = document.createElement('div');
+                item.className = `text-center p-3 rounded-xl cursor-pointer smooth-transition ${
+                    isUnlocked ? 'bg-green-50 hover:bg-green-100' : 'bg-gray-100 achievement-locked hover:bg-gray-200'
+                }`;
+                item.title = `${achievement.name}: ${achievement.description}${achievement.points > 0 ? ` (+${achievement.points} points)` : ''}`;
+                
+                item.innerHTML = `
+                    <i class="${achievement.icon} text-2xl block mb-1 ${isUnlocked ? 'text-green-600' : 'text-gray-400'}"></i>
+                    <span class="text-xs ${isUnlocked ? 'text-green-800' : 'text-gray-500'}">${achievement.name}</span>
+                `;
+                
+                grid.appendChild(item);
+            });
+        }
+
+        // Load leaderboard based on type
+        function loadLeaderboard() {
+            const content = document.getElementById('leaderboardContent');
+            let sortedUsers = [];
+            
+            switch(currentLeaderboardType) {
+                case 'all':
+                    // Show all users in join order (oldest first)
+                    sortedUsers = [...allUsers].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+                    break;
+                case 'points':
+                    sortedUsers = [...allUsers].sort((a, b) => b.points - a.points);
+                    break;
+                case 'activity':
+                    sortedUsers = [...allUsers].sort((a, b) => b.days_active - a.days_active);
+                    break;
+            }
+
+            content.innerHTML = '';
+
+            if (sortedUsers.length === 0) {
+                content.innerHTML = '<div class="p-8 text-center text-gray-500">No data available</div>';
+                return;
+            }
+
+            // Create podium for top 3
+            if (sortedUsers.length >= 3) {
+                const podiumDiv = document.createElement('div');
+                podiumDiv.className = 'p-6 border-b border-gray-200';
+                podiumDiv.innerHTML = `
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4 text-center">🏆 Top 3 Champions 🏆</h4>
+                    <div class="flex justify-center items-end space-x-4 mb-6">
+                        <!-- 2nd Place -->
+                        <div class="text-center">
+                            <div class="podium-2nd w-20 h-20 rounded-full flex items-center justify-center mb-2 mx-auto">
+                                <i class="fas fa-medal text-2xl text-gray-600"></i>
+                            </div>
+                            <div class="font-bold text-gray-800">${getDisplayName(sortedUsers[1].username)}${sortedUsers[1].username === 'sam' ? '<span class="owner-badge">OWNER</span>' : '<span class="member-badge">MEMBER</span>'}</div>
+                            <div class="text-sm text-gray-600">${getLeaderboardValue(sortedUsers[1])}</div>
+                            <div class="text-lg font-bold text-gray-600">#2</div>
+                        </div>
+                        
+                        <!-- 1st Place -->
+                        <div class="text-center">
+                            <div class="podium-1st w-24 h-24 rounded-full flex items-center justify-center mb-2 mx-auto">
+                                <i class="fas fa-crown text-3xl text-yellow-600"></i>
+                            </div>
+                            <div class="font-bold text-gray-800">${getDisplayName(sortedUsers[0].username)}${sortedUsers[0].username === 'sam' ? '<span class="owner-badge">OWNER</span>' : '<span class="member-badge">MEMBER</span>'}</div>
+                            <div class="text-sm text-gray-600">${getLeaderboardValue(sortedUsers[0])}</div>
+                            <div class="text-xl font-bold text-yellow-600">#1</div>
+                        </div>
+                        
+                        <!-- 3rd Place -->
+                        <div class="text-center">
+                            <div class="podium-3rd w-20 h-20 rounded-full flex items-center justify-center mb-2 mx-auto">
+                                <i class="fas fa-award text-2xl text-orange-600"></i>
+                            </div>
+                            <div class="font-bold text-gray-800">${getDisplayName(sortedUsers[2].username)}${sortedUsers[2].username === 'sam' ? '<span class="owner-badge">OWNER</span>' : '<span class="member-badge">MEMBER</span>'}</div>
+                            <div class="text-sm text-gray-600">${getLeaderboardValue(sortedUsers[2])}</div>
+                            <div class="text-lg font-bold text-orange-600">#3</div>
+                        </div>
+                    </div>
+                `;
+                content.appendChild(podiumDiv);
+            }
+
+            // Create list for all users
+            const listDiv = document.createElement('div');
+            listDiv.className = 'divide-y divide-gray-200';
+
+            sortedUsers.slice(0, 20).forEach((user, index) => {
+                const isCurrentUser = user.username === currentUser;
+                const isOwner = user.username === 'sam';
+                const rankClass = index === 0 ? 'from-yellow-50 to-orange-50 border-yellow-200' :
+                                 index === 1 ? 'from-gray-50 to-blue-50 border-gray-200' :
+                                 index === 2 ? 'from-orange-50 to-red-50 border-orange-200' :
+                                 isCurrentUser ? 'from-purple-50 to-pink-50 border-gamenight-purple' : '';
+                
+                const iconClass = index === 0 ? 'fas fa-crown text-yellow-500' :
+                                 index === 1 ? 'fas fa-medal text-gray-500' :
+                                 index === 2 ? 'fas fa-award text-orange-600' :
+                                 isOwner ? 'fas fa-crown text-red-500' :
+                                 'fas fa-user text-gamenight-purple';
+
+                const item = document.createElement('div');
+                item.className = `p-4 leaderboard-item bg-gradient-to-r ${rankClass} ${isCurrentUser ? 'border-2' : ''}`;
+                item.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <i class="${iconClass} text-2xl"></i>
+                        <div class="flex-1">
+                            <p class="font-bold text-gray-800">
+                                ${getDisplayName(user.username)}${isCurrentUser ? ' (You)' : ''}${isOwner ? '<span class="owner-badge">OWNER</span>' : '<span class="member-badge">MEMBER</span>'}
+                            </p>
+                            <p class="text-sm text-gray-600">${getLeaderboardValue(user)}</p>
+                        </div>
+                        <span class="text-xl font-bold ${isCurrentUser ? 'text-gamenight-purple' : index === 0 ? 'text-yellow-600' : index === 1 ? 'text-gray-600' : 'text-orange-600'}">#${index + 1}</span>
+                    </div>
+                `;
+                listDiv.appendChild(item);
+            });
+
+            content.appendChild(listDiv);
+        }
+
+        function getLeaderboardValue(user) {
+            switch(currentLeaderboardType) {
+                case 'all':
+                    return `Joined: ${new Date(user.created_at).toLocaleDateString()} • ${user.points.toLocaleString()} points`;
+                case 'points':
+                    return `${user.points.toLocaleString()} points`;
+                case 'activity':
+                    return `${user.days_active} days active`;
+                default:
+                    return '';
+            }
+        }
+
+        // Load profile rankings
+        function loadProfileRankings() {
+            const content = document.getElementById('profileRankings');
+            
+            if (!currentUserData) return;
+
+            const pointsRank = [...allUsers].sort((a, b) => b.points - a.points).findIndex(u => u.username === currentUser) + 1;
+            const activityRank = [...allUsers].sort((a, b) => b.days_active - a.days_active).findIndex(u => u.username === currentUser) + 1;
+            const tournamentsRank = [...allUsers].sort((a, b) => (b.tournaments_won || 0) - (a.tournaments_won || 0)).findIndex(u => u.username === currentUser) + 1;
+
+            content.innerHTML = `
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="text-center p-4 bg-blue-50 rounded-xl smooth-transition hover:bg-blue-100">
+                        <i class="fas fa-star text-2xl text-blue-600 mb-2 block"></i>
+                        <div class="font-bold text-blue-600">#${pointsRank}</div>
+                        <div class="text-xs text-gray-600">Points Rank</div>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-xl smooth-transition hover:bg-green-100">
+                        <i class="fas fa-fire text-2xl text-green-600 mb-2 block"></i>
+                        <div class="font-bold text-green-600">#${activityRank}</div>
+                        <div class="text-xs text-gray-600">Activity Rank</div>
+                    </div>
+                    <div class="text-center p-4 bg-purple-50 rounded-xl smooth-transition hover:bg-purple-100">
+                        <i class="fas fa-trophy text-2xl text-purple-600 mb-2 block"></i>
+                        <div class="font-bold text-purple-600">#${tournamentsRank}</div>
+                        <div class="text-xs text-gray-600">Tournament Rank</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load activity feed
+        function loadActivityFeed() {
+            const activityFeed = document.getElementById('activityFeed');
+            activityFeed.innerHTML = '';
+
+            if (activities.length === 0) {
+                activityFeed.innerHTML = '<p class="text-gray-500 text-center">No recent activity</p>';
+                return;
+            }
+
+            activities.slice(0, 10).forEach(activity => {
+                const timeAgo = getTimeAgo(new Date(activity.created_at));
+                const item = document.createElement('div');
+                item.className = 'flex items-center space-x-4 p-3 bg-gray-50 rounded-xl activity-item';
+                item.innerHTML = `
+                    <i class="fas fa-bell text-xl text-gamenight-purple"></i>
+                    <div>
+                        <p class="font-medium text-gray-800">${activity.message}</p>
+                        <p class="text-sm text-gray-600">${timeAgo}</p>
+                    </div>
+                `;
+                activityFeed.appendChild(item);
+            });
+        }
+
+        // Add activity
+        function addActivity(message) {
+            const newActivity = {
+                message: message,
+                created_at: new Date().toISOString()
+            };
+            
+            activities.unshift(newActivity);
+            activities = activities.slice(0, 50); // Keep only last 50 activities
+            saveActivities();
+        }
+
+        // Update online count with smooth animation
+        function updateOnlineCount() {
+            const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
+            const onlineUsers = allUsers.filter(user => new Date(user.last_seen) > fiveMinutesAgo);
+            const countElement = document.getElementById('onlineCount');
+            
+            // Add pulse animation when count changes
+            const newCount = `${onlineUsers.length} online`;
+            if (countElement.textContent !== newCount) {
+                countElement.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    countElement.style.transform = 'scale(1)';
+                }, 200);
+            }
+            
+            countElement.textContent = newCount;
+        }
+
+        // Admin panel functions
+        function loadAdminPanel() {
+            if (currentUser !== 'sam') return;
+
+            loadLiveUserMonitor();
+            loadAdminActivityFeed();
+            loadUpcomingGames();
+        }
+
+        function loadLiveUserMonitor() {
+            const monitor = document.getElementById('liveUserMonitor');
+            monitor.innerHTML = '';
+
+            const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
+            const onlineUsers = allUsers.filter(user => new Date(user.last_seen) > fiveMinutesAgo);
+
+            if (onlineUsers.length === 0) {
+                monitor.innerHTML = '<div class="col-span-full text-center text-gray-500 py-4">No users currently online</div>';
+                return;
+            }
+
+            onlineUsers.forEach(user => {
+                const userCard = document.createElement('div');
+                userCard.className = 'bg-gradient-to-r from-green-50 to-blue-50 p-4 rounded-xl border border-green-200 smooth-transition hover:shadow-lg';
+                userCard.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="online-indicator"></span>
+                            <span class="font-bold text-gray-800">${user.username}</span>
+                            ${user.username === 'sam' ? '<span class="owner-badge">OWNER</span>' : '<span class="member-badge">MEMBER</span>'}
+                        </div>
+                        <div class="flex space-x-1">
+                            <button class="btn-primary bg-yellow-500 hover:bg-yellow-600 px-2 py-1 text-xs" onclick="warnUser('${user.username}')">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </button>
+                            <button class="btn-primary bg-red-500 hover:bg-red-600 px-2 py-1 text-xs" onclick="banUser('${user.username}')">
+                                <i class="fas fa-ban"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-600">
+                        <div>Points: ${user.points.toLocaleString()}</div>
+                        <div>Last seen: ${getTimeAgo(new Date(user.last_seen))}</div>
+                    </div>
+                `;
+                monitor.appendChild(userCard);
+            });
+        }
+
+        function loadAdminActivityFeed() {
+            const feed = document.getElementById('adminActivityFeed');
+            feed.innerHTML = '';
+
+            const adminActivities = activities.filter(activity => 
+                activity.message.includes('@sam') || 
+                activity.message.includes('banned') || 
+                activity.message.includes('warned') ||
+                activity.message.includes('awarded')
+            ).slice(0, 10);
+
+            if (adminActivities.length === 0) {
+                feed.innerHTML = '<div class="text-center text-gray-500 py-4">No admin activities yet</div>';
+                return;
+            }
+
+            adminActivities.forEach(activity => {
+                const item = document.createElement('div');
+                item.className = 'flex items-center space-x-3 p-3 bg-gray-50 rounded-xl activity-item';
+                item.innerHTML = `
+                    <i class="fas fa-shield-alt text-red-500"></i>
+                    <div class="flex-1">
+                        <p class="font-medium text-gray-800">${activity.message}</p>
+                        <p class="text-sm text-gray-600">${getTimeAgo(new Date(activity.created_at))}</p>
+                    </div>
+                `;
+                feed.appendChild(item);
+            });
+        }
+
+        function loadUpcomingGames() {
+            const container = document.getElementById('upcomingGames');
+            
+            if (games.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i class="fas fa-clock text-4xl mb-4"></i>
+                        <p class="text-lg font-medium">No games scheduled yet</p>
+                        <p class="text-sm">Check back soon for exciting new games!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            games.forEach(game => {
+                const isInQueue = game.queue && game.queue.includes(currentUser);
+                const gameCard = document.createElement('div');
+                gameCard.className = 'bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-xl border-2 border-blue-200 smooth-transition hover:shadow-lg';
+                gameCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-lg">${game.name}</h4>
+                            <p class="text-sm text-gray-600">Winner gets ${game.winnerPoints} points</p>
+                            <p class="text-xs text-gray-500">Starts: ${new Date(game.scheduledTime).toLocaleString()}</p>
+                            ${game.gameLink ? `<a href="${game.gameLink}" target="_blank" class="text-xs text-blue-600 mt-1 hover:text-blue-800 hover:underline"><i class="fas fa-external-link-alt mr-1"></i>Click to Join Game</a>` : ''}
+                        </div>
+                        <div class="flex flex-col space-y-2">
+                            <button id="queueBtn-${game.id}" class="btn-primary ${isInQueue ? 'bg-red-600 hover:bg-red-700' : 'bg-green-600 hover:bg-green-700'} px-3 py-1 text-sm" onclick="toggleGameQueue('${game.id}')">
+                                <i class="fas fa-${isInQueue ? 'times' : 'play'} mr-1"></i>${isInQueue ? 'Leave Queue' : 'Join Queue'}
+                            </button>
+                            <span class="text-xs text-center text-gray-600">${game.queue ? game.queue.length : 0} in queue</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg">
+                        <div class="text-xs text-gray-600 mb-1">Queue:</div>
+                        <div class="flex flex-wrap gap-1">
+                            ${game.queue && game.queue.length > 0 ? 
+                                game.queue.map(username => `<span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">${username}</span>`).join('') :
+                                '<span class="text-gray-400 text-xs">No players in queue yet</span>'
+                            }
+                        </div>
+                    </div>
+                `;
+                container.appendChild(gameCard);
+            });
+        }
+
+        function loadActiveGames() {
+            const container = document.getElementById('activeGames');
+            container.innerHTML = '';
+
+            if (games.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center">No active games</p>';
+                return;
+            }
+
+            games.forEach(game => {
+                const gameDiv = document.createElement('div');
+                gameDiv.className = 'bg-gray-50 p-4 rounded-xl smooth-transition hover:bg-gray-100';
+                gameDiv.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-bold text-gray-800">${game.name}</h4>
+                            <p class="text-sm text-gray-600">Winner gets ${game.winnerPoints} points</p>
+                            <p class="text-xs text-gray-500">Scheduled: ${new Date(game.scheduledTime).toLocaleString()}</p>
+                        </div>
+                        <button class="btn-primary bg-red-500 hover:bg-red-600 px-3 py-1 text-sm" onclick="deleteGame('${game.id}')">
+                            <i class="fas fa-trash mr-1"></i>Delete
+                        </button>
+                    </div>
+                `;
+                container.appendChild(gameDiv);
+            });
+        }
+
+        function loadPlayerManagement() {
+            const tbody = document.getElementById('playerManagement');
+            tbody.innerHTML = '';
+
+            allUsers.forEach(user => {
+                if (user.username === 'sam') return;
+
+                const row = document.createElement('tr');
+                row.className = 'border-b border-gray-100 smooth-transition hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-3 px-4">${user.username}<span class="member-badge">MEMBER</span></td>
+                    <td class="py-3 px-4">${user.points.toLocaleString()}</td>
+                    <td class="py-3 px-4">${getTimeAgo(new Date(user.last_seen))}</td>
+                    <td class="py-3 px-4">
+                        <button class="btn-primary bg-blue-500 hover:bg-blue-600 px-2 py-1 text-xs mr-2" onclick="quickAddPoints('${user.username}', 100)">
+                            +100
+                        </button>
+                        <button class="btn-primary bg-green-500 hover:bg-green-600 px-2 py-1 text-xs" onclick="quickAddPoints('${user.username}', 500)">
+                            +500
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Owner controls event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add points button
+            document.getElementById('addPointsBtn')?.addEventListener('click', () => {
+                if (currentUser !== 'sam') return;
+                
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                modal.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl bounce-in">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-star text-4xl text-orange-500 mb-2"></i>
+                            <h3 class="text-xl font-bold text-gray-800">Award Points</h3>
+                            <p class="text-gray-600">Give points to a player</p>
+                        </div>
+                        <div class="space-y-4">
+                            <select id="playerSelect" class="w-full p-3 border-2 border-gray-200 rounded-xl">
+                                <option value="">Select Player</option>
+                                ${allUsers.filter(u => u.username !== 'sam').map(u => `<option value="${u.username}">${u.username}</option>`).join('')}
+                            </select>
+                            <input type="number" id="pointsToAdd" placeholder="Points to add" min="1" max="10000" class="w-full p-3 border-2 border-gray-200 rounded-xl">
+                            <input type="text" id="pointsReason" placeholder="Reason (optional)" class="w-full p-3 border-2 border-gray-200 rounded-xl">
+                        </div>
+                        <div class="flex space-x-3 mt-6">
+                            <button onclick="this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-gray-200 text-gray-800 rounded-xl font-semibold hover:bg-gray-300">Cancel</button>
+                            <button onclick="awardPoints(); this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-orange-500 text-white rounded-xl font-semibold hover:bg-orange-600">Award Points</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            });
+
+            // Create game button
+            document.getElementById('createGameBtn')?.addEventListener('click', () => {
+                const gameName = document.getElementById('gameName').value;
+                const winnerPoints = parseInt(document.getElementById('winnerPoints').value);
+                const gameTime = document.getElementById('gameTime').value;
+
+                if (!gameName || !winnerPoints || !gameTime) {
+                    alert('Please fill in all game details');
+                    return;
+                }
+
+                const newGame = {
+                    id: Date.now().toString(),
+                    name: gameName,
+                    winnerPoints: winnerPoints,
+                    scheduledTime: gameTime,
+                    createdBy: 'sam',
+                    createdAt: new Date().toISOString()
+                };
+
+                games.push(newGame);
+                saveGames();
+
+                addActivity(`@sam created a new game: ${gameName} 🎮`);
+
+                // Clear form
+                document.getElementById('gameName').value = '';
+                document.getElementById('winnerPoints').value = '';
+                document.getElementById('gameTime').value = '';
+
+                loadActiveGames();
+                alert(`Game "${gameName}" created successfully!`);
+            });
+        });
+
+        // Quick add points function
+        function quickAddPoints(username, points) {
+            const user = allUsers.find(u => u.username === username);
+            if (user) {
+                user.points += points;
+                saveAllUsers();
+                addActivity(`@sam awarded ${points} points to ${username} 👑`);
+                loadPlayerManagement();
+            }
+        }
+
+        // Delete game function
+        function deleteGame(gameId) {
+            games = games.filter(g => g.id !== gameId);
+            saveGames();
+            loadActiveGames();
+        }
+
+        // Settings toggles with smooth animation
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('toggle-btn') || e.target.parentElement.classList.contains('toggle-btn')) {
+                const toggle = e.target.classList.contains('toggle-btn') ? e.target : e.target.parentElement;
+                const slider = toggle.querySelector('.toggle-slider');
+                
+                if (toggle.classList.contains('bg-gamenight-purple') || toggle.classList.contains('bg-purple-600')) {
+                    toggle.classList.remove('bg-gamenight-purple', 'bg-purple-600');
+                    toggle.classList.add('bg-gray-300');
+                    slider.classList.remove('right-0.5');
+                    slider.classList.add('left-0.5');
+                } else {
+                    toggle.classList.remove('bg-gray-300');
+                    toggle.classList.add('bg-gamenight-purple');
+                    slider.classList.remove('left-0.5');
+                    slider.classList.add('right-0.5');
+                }
+            }
+        });
+
+        // Show app function
+        function showApp() {
+            authScreen.classList.add('hidden');
+            appScreen.classList.remove('hidden');
+            welcomeUser.textContent = `Welcome, ${currentUser}!`;
+            
+            document.getElementById('profileUsername').textContent = currentUser;
+            
+            // Show owner navigation if user is sam
+            if (currentUser === 'sam') {
+                document.getElementById('regularNav').classList.add('hidden');
+                document.getElementById('ownerNav').classList.remove('hidden');
+            } else {
+                document.getElementById('regularNav').classList.remove('hidden');
+                document.getElementById('ownerNav').classList.add('hidden');
+            }
+            
+            updateUserInterface();
+            loadActivityFeed();
+            checkAchievements();
+            
+            appScreen.classList.add('fade-in');
+        }
+
+        // Utility function to get time ago
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diffInSeconds = Math.floor((now - date) / 1000);
+            
+            if (diffInSeconds < 60) return 'Just now';
+            if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} minutes ago`;
+            if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+            return `${Math.floor(diffInSeconds / 86400)} days ago`;
+        }
+
+        // Utility function to format display name
+        function getDisplayName(username) {
+            if (showFullNames) {
+                return username;
+            } else {
+                // Convert to initials (first letter + last letter if more than 1 char)
+                if (username.length <= 1) return username.toUpperCase();
+                if (username.length === 2) return username.toUpperCase();
+                return username.charAt(0).toUpperCase() + username.charAt(username.length - 1).toUpperCase();
+            }
+        }
+
+        // Check for game start times
+        function checkGameTimes() {
+            const now = new Date();
+            
+            games.forEach(game => {
+                const gameTime = new Date(game.scheduledTime);
+                const timeDiff = gameTime - now;
+                
+                // Show notification 5 minutes before game starts
+                if (timeDiff > 0 && timeDiff <= 5 * 60 * 1000 && !game.fiveMinWarning) {
+                    game.fiveMinWarning = true;
+                    saveGames();
+                    
+                    if (game.queue && game.queue.includes(currentUser)) {
+                        showGameStartNotification(game, '5 minutes');
+                    }
+                }
+                
+                // Show game time notification when game starts
+                if (timeDiff > -60000 && timeDiff <= 60000 && !game.started) {
+                    game.started = true;
+                    saveGames();
+                    
+                    if (game.queue && game.queue.includes(currentUser)) {
+                        showGameTimeModal(game);
+                    }
+                }
+            });
+        }
+
+        function showGameStartNotification(game, timeLeft) {
+            showNotification(`🎮 ${game.name} starts in ${timeLeft}! Get ready!`, 'warning');
+        }
+
+        function showGameTimeModal(game) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 max-w-md mx-4 shadow-2xl bounce-in text-center">
+                    <div class="mb-6">
+                        <i class="fas fa-gamepad text-6xl text-green-500 mb-4 floating-animation"></i>
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">🎮 IT'S GAME TIME! 🎮</h2>
+                        <h3 class="text-xl font-semibold text-purple-600 mb-4">${game.name}</h3>
+                        <p class="text-gray-600 mb-6">Click the link below to join the server!</p>
+                    </div>
+                    
+                    ${game.gameLink ? `
+                        <a href="${game.gameLink}" target="_blank" class="btn-primary bg-green-600 hover:bg-green-700 w-full mb-4 inline-block text-center">
+                            <i class="fas fa-external-link-alt mr-2"></i>Join Game Server
+                        </a>
+                    ` : `
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-4">
+                            <p class="text-yellow-800 text-sm">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>
+                                No game link provided. Check the game description for details.
+                            </p>
+                        </div>
+                    `}
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
+                        <p class="text-blue-800 text-sm">
+                            <i class="fas fa-trophy mr-2"></i>
+                            Winner gets <strong>${game.winnerPoints} points</strong>!
+                        </p>
+                    </div>
+                    
+                    <button onclick="this.closest('.fixed').remove()" class="btn-primary bg-gray-500 hover:bg-gray-600 w-full">
+                        <i class="fas fa-times mr-2"></i>Close
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Auto-close after 30 seconds
+            setTimeout(() => {
+                if (modal.parentNode) {
+                    modal.remove();
+                }
+            }, 30000);
+        }
+
+        // Update online status periodically
+        setInterval(() => {
+            if (currentUser && currentUserData) {
+                currentUserData.last_seen = new Date().toISOString();
+                const userIndex = allUsers.findIndex(u => u.username === currentUser);
+                if (userIndex !== -1) {
+                    allUsers[userIndex] = currentUserData;
+                    saveAllUsers();
+                }
+            }
+            updateOnlineCount();
+        }, 60000);
+
+        // Admin action functions
+        function warnUser(username) {
+            if (currentUser !== 'sam') return;
+            
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl bounce-in">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-exclamation-triangle text-4xl text-yellow-500 mb-2"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Warn User</h3>
+                        <p class="text-gray-600">Send a warning to ${username}</p>
+                    </div>
+                    <textarea id="warnMessage" placeholder="Warning message..." class="w-full p-3 border-2 border-gray-200 rounded-xl mb-4 h-24 resize-none"></textarea>
+                    <div class="flex space-x-3">
+                        <button onclick="this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-gray-200 text-gray-800 rounded-xl font-semibold hover:bg-gray-300">Cancel</button>
+                        <button onclick="sendWarning('${username}', document.getElementById('warnMessage').value); this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-yellow-500 text-white rounded-xl font-semibold hover:bg-yellow-600">Send Warning</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function sendWarning(username, message) {
+            if (!message.trim()) return;
+            
+            // Show warning to user (simulated)
+            showUserNotification(username, `⚠️ Warning from Admin: ${message}`, 'warning');
+            addActivity(`@sam warned ${username}: "${message}" ⚠️`);
+            
+            // Update user record
+            const user = allUsers.find(u => u.username === username);
+            if (user) {
+                if (!user.warnings) user.warnings = [];
+                user.warnings.push({
+                    message: message,
+                    date: new Date().toISOString(),
+                    admin: 'sam'
+                });
+                saveAllUsers();
+            }
+            
+            loadAdminPanel();
+        }
+
+        function banUser(username) {
+            if (currentUser !== 'sam' || username === 'sam') return;
+            
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl bounce-in">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-ban text-4xl text-red-500 mb-2"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Ban User</h3>
+                        <p class="text-gray-600">This will ban ${username} from GameNight</p>
+                    </div>
+                    <textarea id="banReason" placeholder="Ban reason..." class="w-full p-3 border-2 border-gray-200 rounded-xl mb-4 h-24 resize-none"></textarea>
+                    <div class="flex space-x-3">
+                        <button onclick="this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-gray-200 text-gray-800 rounded-xl font-semibold hover:bg-gray-300">Cancel</button>
+                        <button onclick="performBan('${username}', document.getElementById('banReason').value); this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-red-500 text-white rounded-xl font-semibold hover:bg-red-600">Ban User</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function performBan(username, reason) {
+            const user = allUsers.find(u => u.username === username);
+            if (user) {
+                user.banned = true;
+                user.banReason = reason || 'No reason provided';
+                user.banDate = new Date().toISOString();
+                user.bannedBy = 'sam';
+                saveAllUsers();
+                
+                addActivity(`@sam banned ${username} from GameNight 🔨`);
+                showUserNotification(username, `🚫 You have been banned from GameNight. Reason: ${reason}`, 'error');
+                loadAdminPanel();
+            }
+        }
+
+        function showUserNotification(username, message, type = 'info') {
+            // This simulates showing a notification to a specific user
+            // In a real app, this would send a message to that user's session
+            console.log(`Notification to ${username}: ${message}`);
+        }
+
+        function toggleGameQueue(gameId) {
+            const game = games.find(g => g.id === gameId);
+            if (!game) return;
+            
+            if (!game.queue) game.queue = [];
+            
+            const userIndex = game.queue.indexOf(currentUser);
+            const btn = document.getElementById(`queueBtn-${gameId}`);
+            
+            if (userIndex === -1) {
+                // Join queue
+                game.queue.push(currentUser);
+                saveGames();
+                addActivity(`${currentUser} joined the queue for ${game.name} 🎮`);
+                
+                if (btn) {
+                    btn.innerHTML = '<i class="fas fa-times mr-1"></i>Leave Queue';
+                    btn.className = 'btn-primary bg-red-600 hover:bg-red-700 px-3 py-1 text-sm';
+                }
+                
+                showNotification(`Successfully joined the queue for ${game.name}!`, 'success');
+            } else {
+                // Leave queue
+                game.queue.splice(userIndex, 1);
+                saveGames();
+                addActivity(`${currentUser} left the queue for ${game.name} 🚪`);
+                
+                if (btn) {
+                    btn.innerHTML = '<i class="fas fa-play mr-1"></i>Join Queue';
+                    btn.className = 'btn-primary bg-green-600 hover:bg-green-700 px-3 py-1 text-sm';
+                }
+                
+                showNotification(`Left the queue for ${game.name}`, 'info');
+            }
+            
+            loadUpcomingGames();
+        }
+
+        // Admin panel event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Global message button
+            document.getElementById('sendGlobalMessageBtn')?.addEventListener('click', () => {
+                if (currentUser !== 'sam') return;
+                
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                modal.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl bounce-in">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-bullhorn text-4xl text-purple-500 mb-2"></i>
+                            <h3 class="text-xl font-bold text-gray-800">Global Message</h3>
+                            <p class="text-gray-600">Send a message to all users</p>
+                        </div>
+                        <textarea id="globalMessage" placeholder="Your message to all users..." class="w-full p-3 border-2 border-gray-200 rounded-xl mb-4 h-24 resize-none"></textarea>
+                        <div class="flex space-x-3">
+                            <button onclick="this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-gray-200 text-gray-800 rounded-xl font-semibold hover:bg-gray-300">Cancel</button>
+                            <button onclick="sendGlobalMessage(document.getElementById('globalMessage').value); this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-purple-500 text-white rounded-xl font-semibold hover:bg-purple-600">Send Message</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            });
+
+            // Create game button (admin version)
+            document.getElementById('createGameBtn')?.addEventListener('click', () => {
+                if (currentUser !== 'sam') return;
+                
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                modal.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl bounce-in">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-gamepad text-4xl text-green-500 mb-2"></i>
+                            <h3 class="text-xl font-bold text-gray-800">Create New Game</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <input type="text" id="newGameName" placeholder="Game Name" class="w-full p-3 border-2 border-gray-200 rounded-xl">
+                            <input type="url" id="newGameLink" placeholder="Game Link (optional)" class="w-full p-3 border-2 border-gray-200 rounded-xl">
+                            <input type="number" id="newGamePoints" placeholder="Winner Points" min="10" max="10000" class="w-full p-3 border-2 border-gray-200 rounded-xl">
+                            <input type="datetime-local" id="newGameTime" class="w-full p-3 border-2 border-gray-200 rounded-xl">
+                        </div>
+                        <div class="flex space-x-3 mt-6">
+                            <button onclick="this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-gray-200 text-gray-800 rounded-xl font-semibold hover:bg-gray-300">Cancel</button>
+                            <button onclick="createNewGame(); this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-green-500 text-white rounded-xl font-semibold hover:bg-green-600">Create Game</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            });
+        });
+
+        function sendGlobalMessage(message) {
+            if (!message.trim()) return;
+            
+            addActivity(`📢 Admin Announcement: ${message}`);
+            
+            // Show notification to all users (simulated)
+            allUsers.forEach(user => {
+                if (user.username !== 'sam') {
+                    showUserNotification(user.username, `📢 Admin: ${message}`, 'info');
+                }
+            });
+        }
+
+        function awardPoints() {
+            const playerUsername = document.getElementById('playerSelect').value;
+            const pointsToAdd = parseInt(document.getElementById('pointsToAdd').value);
+            const reason = document.getElementById('pointsReason').value;
+
+            if (!playerUsername || !pointsToAdd || pointsToAdd <= 0) {
+                showNotification('Please select a player and enter valid points amount', 'error');
+                return;
+            }
+
+            const user = allUsers.find(u => u.username === playerUsername);
+            if (user) {
+                user.points += pointsToAdd;
+                saveAllUsers();
+
+                const reasonText = reason ? ` (${reason})` : '';
+                addActivity(`@sam awarded ${pointsToAdd} points to ${playerUsername}${reasonText} 👑`);
+
+                showNotification(`Successfully added ${pointsToAdd} points to ${playerUsername}!`, 'success');
+                loadAdminPanel();
+            }
+        }
+
+        function createNewGame() {
+            const name = document.getElementById('newGameName').value;
+            const link = document.getElementById('newGameLink').value;
+            const points = parseInt(document.getElementById('newGamePoints').value);
+            const time = document.getElementById('newGameTime').value;
+            
+            if (!name || !points || !time) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const newGame = {
+                id: Date.now().toString(),
+                name: name,
+                gameLink: link || null,
+                winnerPoints: points,
+                scheduledTime: time,
+                queue: [],
+                createdBy: 'sam',
+                createdAt: new Date().toISOString()
+            };
+            
+            games.push(newGame);
+            saveGames();
+            
+            addActivity(`@sam created a new game: ${name} 🎮`);
+            showNotification(`Game "${name}" created successfully!`, 'success');
+            loadUpcomingGames();
+            loadAdminPanel();
+        }
+
+        // Initialize the app
+        initApp();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96c679f746a579c0',t:'MTc1NDczNDM2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
